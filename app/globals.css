@@ -1,0 +1,75 @@
+:root {
+  /* צבעי מותג */
+  --teal: #13594F;
+  --teal-deep: #0E443C;
+  --orange: #E85D3D;
+  --cream: #F8F5E9;
+  --cream-2: #F1ECDA;
+  --green-panel: #C2DDB0;
+  --ink: #26302C;
+  --muted: #6E7670;
+  --line: #E2DCC9;
+  --white: #FFFFFF;
+}
+
+/* reset קל */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-rubik), system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* focus-visible נראה */
+:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* כיבוי אנימציות עבור משתמשים שמעדיפים תנועה מופחתת */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

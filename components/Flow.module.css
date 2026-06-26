@@ -1,0 +1,47 @@
+.content {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* שורת ניווט זמנית — לבדיקה בלבד בשלב 0 */
+.nav {
+  max-width: 1040px;
+  margin: 0 auto 48px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.navBtn {
+  appearance: none;
+  border: none;
+  background: var(--orange);
+  color: var(--white);
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 12px 28px;
+  border-radius: 999px;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.navBtn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.navBtn:disabled {
+  background: var(--line);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.navStep {
+  font-size: 0.95rem;
+  color: var(--muted);
+  min-width: 110px;
+  text-align: center;
+}

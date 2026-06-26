@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(New-Item -ItemType Directory -Force \"C:\\\\Users\\\\User\\\\Desktop\\\\edu_pluse_orders\\\\public\")",
+      "PowerShell(Move-Item \"C:\\\\Users\\\\User\\\\Desktop\\\\edu_pluse_orders\\\\logo.png\" \"C:\\\\Users\\\\User\\\\Desktop\\\\edu_pluse_orders\\\\public\\\\logo.png\" -Force)",
+      "PowerShell(cd \"C:\\\\Users\\\\User\\\\Desktop\\\\edu_pluse_orders\"; npx tsc --noEmit 2>&1 | Select-Object -First 40; echo \"----TSC-EXIT:$LASTEXITCODE----\")",
+      "PowerShell(cd \"C:\\\\Users\\\\User\\\\Desktop\\\\edu_pluse_orders\"; npm run build 2>&1 | Select-String -Pattern \"warn\",\"error\",\"Compiled\",\"Failed\",\"✓\" | Select-Object -First 20; echo \"----BUILD-EXIT:$LASTEXITCODE----\")",
+      "PowerShell(Get-NetTCPConnection -State Listen -ErrorAction SilentlyContinue | Where-Object { $_.LocalPort -ge 3185 -and $_.LocalPort -le 3190 } | Select-Object LocalPort, OwningProcess; echo \"---node procs---\"; Get-Process node -ErrorAction SilentlyContinue | Select-Object Id, StartTime | Format-Table -AutoSize)",
+      "PowerShell(cd \"C:\\\\Users\\\\User\\\\Desktop\\\\edu_pluse_orders\"; Remove-Item scripts/e2e-audit.mjs -Force; if \\(Test-Path scripts\\) { if \\(-not \\(Get-ChildItem scripts\\)\\) { Remove-Item scripts -Force } }; echo \"script deleted: $\\(-not \\(Test-Path scripts/e2e-audit.mjs\\)\\)\"; echo \"---listeners 3185-3205---\"; Get-NetTCPConnection -State Listen -ErrorAction SilentlyContinue | Where-Object { $_.LocalPort -ge 3185 -and $_.LocalPort -le 3205 } | Select-Object LocalPort, OwningProcess; echo \"---node procs---\"; @\\(Get-Process node -ErrorAction SilentlyContinue\\).Count)",
+      "PowerShell(taskkill /PID 25944 /T /F 2>&1; Start-Sleep -Seconds 1; echo \"---listeners 3185-3205 after kill---\"; @\\(Get-NetTCPConnection -State Listen -ErrorAction SilentlyContinue | Where-Object { $_.LocalPort -ge 3185 -and $_.LocalPort -le 3205 }\\).Count; echo \"---remaining node procs---\"; @\\(Get-Process node -ErrorAction SilentlyContinue\\) | Select-Object Id | Format-Table -AutoSize)",
+      "PowerShell(cd \"C:\\\\Users\\\\User\\\\Desktop\\\\edu_pluse_orders\"; npm run build 2>&1 | Select-String -Pattern \"Compiled|Failed|error|warn|✓\" | Select-Object -First 12; echo \"----EXIT:$LASTEXITCODE----\")"
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+.stub {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 72px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.heading {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--teal-deep);
+}
+
+.text {
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .stub {
+    padding: 48px 18px;
+  }
+
+  .heading {
+    font-size: 1.4rem;
+  }
+}
