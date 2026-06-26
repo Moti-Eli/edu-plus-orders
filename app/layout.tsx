@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Rubik, Fredoka } from "next/font/google";
 import "./globals.css";
+import styles from "./layout.module.css";
 import Footer from "@/components/Footer";
 
 const rubik = Rubik({
@@ -28,24 +29,8 @@ export default function RootLayout({
   return (
     <html lang="he" dir="rtl">
       <body className={`${rubik.variable} ${fredoka.variable}`}>
-        <div
-          style={{
-            height: "100dvh",
-            display: "flex",
-            flexDirection: "column",
-            overflow: "hidden",
-          }}
-        >
-          <main
-            style={{
-              flex: 1,
-              minHeight: 0,
-              display: "flex",
-              flexDirection: "column",
-            }}
-          >
-            {children}
-          </main>
+        <div className={styles.wrapper}>
+          <main className={styles.main}>{children}</main>
           <Footer />
         </div>
       </body>

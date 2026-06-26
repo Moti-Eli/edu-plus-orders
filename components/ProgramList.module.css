@@ -118,3 +118,23 @@
     transition: none;
   }
 }
+
+/* מובייל: ביטול החלון הנגלל הפנימי; הבר הופך sticky לתחתית */
+@media (max-width: 767px) {
+  .screen {
+    display: block;
+    min-height: 0;
+  }
+
+  .scrollArea {
+    overflow: visible;
+    min-height: 0;
+    padding: 16px 16px 96px;
+  }
+
+  .stickyBar {
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+  }
+}

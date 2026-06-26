@@ -6,6 +6,14 @@
   flex-direction: column;
 }
 
+/* מובייל: התוכן זורם בגובה טבעי כחלק מגלילת העמוד */
+@media (max-width: 767px) {
+  .content {
+    display: block;
+    min-height: 0;
+  }
+}
+
 /* שורת ניווט זמנית — לבדיקה בלבד בשלב 0 */
 .nav {
   max-width: 1040px;

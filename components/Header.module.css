@@ -57,3 +57,29 @@
     font-size: 1.05rem;
   }
 }
+
+/* מובייל (<768px): הלוגו+כותרת גוללים עם התוכן; רק ה-Stepper נשאר נעוץ למעלה.
+   display:contents משטח את ה-Header ל-main, כך שה-Stepper מקבל containing-block גבוה
+   ויכול להישאר sticky לאורך כל גלילת העמוד. */
+@media (max-width: 767px) {
+  .header {
+    display: contents;
+  }
+
+  .inner {
+    display: contents;
+  }
+
+  .brandRow {
+    padding: 12px 16px 6px;
+  }
+
+  .stepperRow {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--cream);
+    box-shadow: 0 2px 8px rgba(38, 48, 44, 0.1);
+    padding: 8px 16px;
+  }
+}
